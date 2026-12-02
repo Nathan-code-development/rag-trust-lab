@@ -15,8 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Neural encoders / rerankers. Needed to reproduce the paper numbers;
-# not needed for unit tests (offline hashing encoder + lexical reranker).
+# Neural encoders / rerankers. NOT needed for the paper's deterministic results
+# (offline hashing encoder + lexical reranker; no GPU, model or API key required).
 neural = [
   "sentence-transformers>=3.0",
   "torch>=2.1",
