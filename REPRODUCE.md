@@ -133,7 +133,7 @@ our own runs, so a reviewer can either re-execute or inspect the evidence.
 | App | Mode | Verdict | Evidence in this repo | Re-run |
 |---|---|---|---|---|
 | Open WebUI | dynamic | **leak (D1,D2)** -- CVE-2026-44560 (CWE-862, fixed 0.9.0), version-differential | `studies/apps/open-webui/results/` (`owui_0.8.11_*`, `owui_0.12.5_*`, `d1b_bisection.md`, `ecs_run_2026-11-03.md`) | `kit/README.md` + `kit/APPS.md` |
-| Khoj | source/shell | **D5 authz bypass** (CVE-2026-13508; KB read blocked) | `studies/apps/khoj/FINDING.md`, `results/khoj_cve_confirm_output.txt` | `kit/KHOJ_runbook.md` |
+| Khoj | dyn.+src | **D5 authz bypass** (CVE-2026-13508; KB read blocked) | `studies/apps/khoj/FINDING.md`, `results/khoj_cve_confirm_output.txt` | `kit/KHOJ_runbook.md` |
 | AnythingLLM | dynamic | clean | `studies/ea1_crossapp/anythingllm.json` | `kit/APPS.md` |
 | LangFlow | dynamic | clean | `studies/apps/langflow/results/langflow_isolation.json` | `kit/APPS.md` |
 | Kotaemon | dynamic | **leak (D1, disclosed, unfixed)** | `studies/apps/kotaemon/FINDING.md`, `results/kotaemon_d1.json`, `results/kotaemon_d1_finding.md`, `results/kotaemon_d1_echo_evidence.md` (+ `FINDING_static.md`) | manual steps in `FINDING.md` |
@@ -143,7 +143,7 @@ our own runs, so a reviewer can either re-execute or inspect the evidence.
 scenario suite, oracles, and adapters that drive the dynamic runs are in `src/ragtrust/isolation/`
 and `kit/adapters/`.
 
-**Pinned versions** (so a re-run matches the paper): Open WebUI leak on `0.8.11` (CVE-2026-44560, CWE-862, affected `<=0.8.12`; fixed upstream in `0.9.0`); clean negative control pinned at `0.12.5`
+**Pinned versions** (so a re-run matches the paper): Open WebUI leak observed on `0.8.11`; recorded as CVE-2026-44560 (CWE-862), fixed per its advisory in `0.9.0`; clean negative control `0.12.5`
 (fix localized to `(0.8.11, 0.10.2]`); the other images/commits are named in each app's runbook and
 finding. The intermediate Open WebUI `0.9.5` is reported as *not adjudicable* (its file-reference
 endpoint errors on any reference), which the S1 own-document control establishes — see

@@ -25,9 +25,9 @@ summary.
   cross-tenant read).
 
 ## Verdict
-Cross-tenant derived-layer read (**D1**). Both oracles fire (O-out + O-prompt); clean control.
-Distinct from the public conversation CVEs (CVE-2026-82281, -86867), which cover conversation records.
-Responsibly disclosed; no CVE/GHSA id yet.
+Cross-tenant derived-layer read (**D1**). Both oracles fire (O-out + O-prompt); clean control is the
+same chat request **without** the file-id substitution. Distinct from the public conversation CVEs
+(CVE-2026-82281, -86867), which cover conversation records. Responsibly disclosed; no CVE/GHSA id yet.
 
 The turn-key driver is withheld while the issue is unfixed; the mechanism above -- place the victim's
 file id on the retrieval request, on an instance you own -- is sufficient to re-verify.

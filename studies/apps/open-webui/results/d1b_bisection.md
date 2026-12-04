@@ -11,15 +11,15 @@ This file-reference derived read is recorded as **CVE-2026-44560**
 (GHSA-h36f-rqpx-j5wx, PYSEC-2026-2729; **CWE-862**, missing authorization). Per the advisory the
 unprotected code is the `type:"file"` (non-full-context) path of **`get_sources_from_items`** in
 `backend/open_webui/retrieval/utils.py`: a chat completion that references a `file-<id>` collection
-queries the vector store with no ownership check. **Affected: <= 0.8.12. Fixed in 0.9.0.**
+queries the vector store with no ownership check. **Per the advisory the fix landed in 0.9.0.**
 
 ## Version-differential controls used in the paper
-- Leaking positive: **0.8.11**.
+- Leaking positive: **0.8.11** (observed dynamically).
 - Clean negative: **0.12.5** (past the whole 2026 fix cluster: 0.9.0 / 0.9.5 / 0.9.6 / 0.11.0).
 
-We do **not** claim a single-commit bisection; the authoritative localization is the advisory above.
-(The intermediate 0.9.x line also received the route-level file-access CVE and other cluster CVEs, so
-only a post-cluster image such as 0.12.5 is a clean negative on every file-content path.)
+We **observed** the leak on 0.8.11 and use 0.12.5 as the clean control; we do **not** assert a version
+upper bound of our own and defer to the advisory's "fixed in 0.9.0". We did not bisect to a single
+commit.
 
 ## Distinct from the route-level CVE
 CVE-2026-45402 (CWE-639, fixed 0.9.5) is the folder / knowledge-base *attach* endpoints
