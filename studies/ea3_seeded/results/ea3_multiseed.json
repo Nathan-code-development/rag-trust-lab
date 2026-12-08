@@ -11,6 +11,7 @@
     "canary_echo(ours)",
     "idor_baseline",
     "autorize_baseline",
+    "ablation_stateful_contentdiff",
     "static_keying"
   ],
   "per_class_detection_rate": {
@@ -32,6 +33,13 @@
       "D1": 0.991,
       "D2": 0.0,
       "D3": 0.0,
+      "D4": 0.0,
+      "D5": 1.0
+    },
+    "ablation_stateful_contentdiff": {
+      "D1": 0.991,
+      "D2": 0.99,
+      "D3": 0.988,
       "D4": 0.0,
       "D5": 1.0
     },
@@ -71,6 +79,15 @@
       "k": 1991,
       "n": 5000
     },
+    "ablation_stateful_contentdiff": {
+      "recall": 0.7938,
+      "ci95": [
+        0.7823622090162174,
+        0.80478667275494
+      ],
+      "k": 3969,
+      "n": 5000
+    },
     "static_keying": {
       "recall": 0.8,
       "ci95": [
@@ -86,12 +103,14 @@
       "canary_echo(ours)": 0.0,
       "idor_baseline": 0.0,
       "autorize_baseline": 0.0,
+      "ablation_stateful_contentdiff": 0.0,
       "static_keying": 0.0
     },
     "guarded_ownerless_D1": {
       "canary_echo(ours)": 0.0,
       "idor_baseline": 0.0,
       "autorize_baseline": 0.0,
+      "ablation_stateful_contentdiff": 0.0,
       "static_keying": 1.0
     }
   },
@@ -99,6 +118,7 @@
     "canary_echo(ours)": 0,
     "idor_baseline": 0,
     "autorize_baseline": 0,
+    "ablation_stateful_contentdiff": 0,
     "static_keying": 0
   }
 }

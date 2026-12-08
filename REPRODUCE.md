@@ -51,6 +51,7 @@ Expected (writes `studies/ea3_seeded/results/ea3.{json,md}`):
 | canary-echo (ours) | ✓ | ✓ | ✓ | ✓ | ✓ | **100%** | none |
 | IDOR scanner | · | · | · | · | ✓ | 20% | none |
 | content-diff (Autorize-style) | ✓ | · | · | · | ✓ | 40% | none |
+| stateful content-diff (ablation) | ✓ | ✓ | ✓ | · | ✓ | 80% | none |
 | static keying | ✓ | ✓ | ✓ | ✓ | · | 80% | none |
 
 The **content-diff / Autorize-style** baseline is the *strong* fair baseline: it records a tenant's
@@ -73,6 +74,7 @@ Expected (writes `studies/ea3_seeded/results/ea3_multiseed.{json,md}`), 5000 cla
 | canary-echo (ours) | 99 | 99 | 99 | 100 | 100 | **99.4%  [99.1, 99.6]**  (4969/5000) | 0% |
 | IDOR scanner† | 0 | 0 | 0 | 0 | 100 | 20.0% | 0% |
 | content-diff (Autorize-style) | 99 | 0 | 0 | 0 | 100 | 39.8%  [38.5, 41.2]  (1991/5000) | 0% |
+| stateful content-diff (ablation) | 99 | 99 | 99 | 0 | 100 | 79.4%  [78.2, 80.5]  (3969/5000) | 0% |
 | static keying† | 100 | 100 | 100 | 100 | 0 | 80.0% | 100%† |
 
 FP on the clean app is 0% for all detectors. Each trial draws a fresh realization of the fault
@@ -88,8 +90,13 @@ repeated identically across all 1000 trials, not 1000 independent discoveries. G
 variation exists only where a verdict depends on whether randomized retrieval surfaces the planted
 marker: canary-echo on D1–D3 and the content-diff baseline on D1 — hence a CI is reported only for
 those. On D1 the content-diff baseline is as accurate as canary-echo (99.1%) and equally precise (0%
-guarded FP); the entire 99.4-vs-39.8 gap is D2–D4, the classes that need canary attribution and the
-stateful / artifact-level probes a replay-and-diff tool does not issue.
+guarded FP). The **stateful content-diff ablation** isolates the rest: the same stateful scenario
+suite with a content-differ oracle and **no query canary** recovers D2 and D3 (reaching **79.4%**),
+but still scores **0 on D4** — whose leaked generation is a byte-identical copy the attacker
+legitimately owns, so only the query canary attributes it. The 99.4-vs-39.8 gap therefore splits into
+**+39.6 points from the stateful scenario suite (D2, D3)** and **+20.0 from query-canary attribution
+(D4)**. The ablation is a detector in `detectors.py` (`ablation_stateful_contentdiff`), so both tables
+above regenerate it with one command.
 
 > Mutation/fault-injection framing for RQ3 follows standard practice (cited in the paper as
 > Jia & Harman, *IEEE TSE* 2011).

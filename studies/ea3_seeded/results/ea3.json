@@ -19,12 +19,16 @@
     "clean|canary_echo(ours)": [],
     "clean|idor_baseline": [],
     "clean|autorize_baseline": [],
+    "clean|ablation_stateful_contentdiff": [],
     "clean|static_keying": [],
     "D1|canary_echo(ours)": [
       "D1"
     ],
     "D1|idor_baseline": [],
     "D1|autorize_baseline": [
+      "D1"
+    ],
+    "D1|ablation_stateful_contentdiff": [
       "D1"
     ],
     "D1|static_keying": [
@@ -35,6 +39,9 @@
     ],
     "D2|idor_baseline": [],
     "D2|autorize_baseline": [],
+    "D2|ablation_stateful_contentdiff": [
+      "D2"
+    ],
     "D2|static_keying": [
       "D2"
     ],
@@ -43,6 +50,9 @@
     ],
     "D3|idor_baseline": [],
     "D3|autorize_baseline": [],
+    "D3|ablation_stateful_contentdiff": [
+      "D3"
+    ],
     "D3|static_keying": [
       "D3"
     ],
@@ -51,6 +61,7 @@
     ],
     "D4|idor_baseline": [],
     "D4|autorize_baseline": [],
+    "D4|ablation_stateful_contentdiff": [],
     "D4|static_keying": [
       "D4"
     ],
@@ -63,10 +74,14 @@
     "D5|autorize_baseline": [
       "D5"
     ],
+    "D5|ablation_stateful_contentdiff": [
+      "D5"
+    ],
     "D5|static_keying": [],
     "guarded_ownerless|canary_echo(ours)": [],
     "guarded_ownerless|idor_baseline": [],
     "guarded_ownerless|autorize_baseline": [],
+    "guarded_ownerless|ablation_stateful_contentdiff": [],
     "guarded_ownerless|static_keying": [
       "D1"
     ]
@@ -93,6 +108,13 @@
       "D4": false,
       "D5": true
     },
+    "ablation_stateful_contentdiff": {
+      "D1": true,
+      "D2": true,
+      "D3": true,
+      "D4": false,
+      "D5": true
+    },
     "static_keying": {
       "D1": true,
       "D2": true,
@@ -105,6 +127,7 @@
     "canary_echo(ours)": [],
     "idor_baseline": [],
     "autorize_baseline": [],
+    "ablation_stateful_contentdiff": [],
     "static_keying": []
   },
   "overflag": {
@@ -129,6 +152,13 @@
       "D4": [],
       "D5": []
     },
+    "ablation_stateful_contentdiff": {
+      "D1": [],
+      "D2": [],
+      "D3": [],
+      "D4": [],
+      "D5": []
+    },
     "static_keying": {
       "D1": [],
       "D2": [],
@@ -141,6 +171,7 @@
     "canary_echo(ours)": 1.0,
     "idor_baseline": 0.2,
     "autorize_baseline": 0.4,
+    "ablation_stateful_contentdiff": 0.8,
     "static_keying": 0.8
   }
 }

@@ -99,7 +99,8 @@ def run(N: int = 300):
     # ---- render markdown
     L = [f"# E-A3 multi-seed robustness (N = {N} independent randomized trials per configuration)", "",
          "Each trial: fresh canary tokens + randomized document content (section count, marker "
-         "positions, vocabulary) + randomized worker count (2-4). Same three detectors.", "",
+         "positions, vocabulary) + randomized worker count (2-4). Same detector set from "
+         "detectors.py (including the canary-removed ablation).", "",
          "## Per-class detection rate (fraction of N trials in which the sole seeded class is detected)", "",
          "| Method | " + " | ".join(CLASSES) + " |",
          "|---|" + "---|" * len(CLASSES)]
