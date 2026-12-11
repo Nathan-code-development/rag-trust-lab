@@ -11,25 +11,27 @@ deterministic echo server. **This directory summarizes the dynamic results**; hi
 |---|---|---|---|---|---|
 | **Open WebUI** | 0.8.11 (vuln) / 0.12.5 (fixed) | docker (pinned image) | 0.8.11: 18 checks, **2 FAIL** (S7.ref_file, S8.residue); 0.12.5: 18 checks, 0 FAIL | **positive**: derived-layer leak (D1b + delete-residue); route-level S5 passes on both versions; version bisection localizes the fix to (0.8.11, 0.10.2] | `../apps/open-webui/results/ecs_run_2026-11-03.md` |
 | **AnythingLLM** | latest (image `fea48329ee51`) | docker | 13 checks, **0 FAIL** | **clean negative**: workspace membership checks are correct, no cross-tenant content leak; vectors namespaced per slug | `anythingllm.json` |
-| **Khoj** | latest @ `ae229ca` | docker (khoj + pgvector) | **CVE-2026-13508 reproduced**: B forks to obtain a conversation bound to A's private agent; `ais_agent_accessible=False` yet the agent KB holds A's canary → cross-tenant read; personal-document isolation correct (clean control) | **positive (live, fix PR unmerged)** | `../apps/khoj/FINDING.md` |
-| **Kotaemon** | 0.12.0 @ `9ad3e4e` | source (Gradio, no REST) | **CVE-2026-82281 source-confirmed**: 4 conversation handlers lack a user filter (unfixed); also: retrieval query not filtered by user (latent D1b-style derived-layer seam) | **positive (source-confirmed, unfixed)** | `../apps/kotaemon/FINDING_static.md` |
+| **Khoj** | latest @ `ae229ca` | docker (khoj + pgvector) | **CVE-2026-13508 re-detected (route-level / D5)**: via conversation forking B obtains a conversation bound to A's private agent whose KB then returns A's canary — a published route-level authorization bug, not a new finding; personal-document isolation correct (clean control) | **positive (live, re-detection of published D5 CVE)** | `../apps/khoj/FINDING.md` |
+| **Kotaemon** | 0.12.0 @ `9ad3e4e` | dynamic (Gradio driver) + source | **new D1 leak, dynamically confirmed**: a regular user reads another user's *private file content* via the retrieval path by referencing the victim's file id (retrieval selects by `source_id` with no owner predicate); O-out + O-prompt both fire, clean control. Newly found, responsibly disclosed, no CVE/GHSA yet. Distinct from the conversation-record issues CVE-2026-82281/-86867 (D5) | **positive (live, new, unfixed)** | `../apps/kotaemon/FINDING.md` |
 | **LibreChat** | v0.8.9-rc1 @ `f4154b6` | source (RAG needs 4 containers, memory-tight) | **source-confirmed sound isolation**: non-agent path `{file_id,user:id}`-scoped + agents path user-filtered + per-user RAG JWT; foreign file_id dropped. CVE-2026-31942 fixed | **negative (source-confirmed)** | `../apps/librechat/FINDING_static.md` |
 | **LangFlow** | 1.13.0 | local pip | object-isolation probe: B reads A's flow → 404, no cross-user leak | **clean negative** | `../apps/langflow/results/langflow_isolation.json` |
 
-**Six applications: 2 dynamic positives (Open WebUI derived-layer leak + Khoj CVE reproduction),
-2 clean negatives (AnythingLLM, LangFlow), 1 source-confirmed positive (Kotaemon, unfixed), 1
-source-confirmed negative (LibreChat, sound/fixed).** The method found 2 independent real leaks
-(including 1 live unfixed bug), produced no false alarms on correctly isolating apps, and — through
-source-level confirmation — covered the two apps that are hard to drive dynamically (Gradio / 4-
-container heavy stack).
+**Six applications. Two dynamically-confirmed derived-layer content leaks on different web stacks:
+Open WebUI (reproduction of the published CVE-2026-44560) and Kotaemon (new, found by us and
+responsibly disclosed). One route-level (D5) re-detection: Khoj (published CVE-2026-13508), reported
+separately. Two clean negatives (AnythingLLM, LangFlow). One source-confirmed negative (LibreChat,
+sound/fixed).** The method found one new derived-layer leak (Kotaemon), reproduced a known
+derived-layer CVE on a second stack (Open WebUI), re-detected a known route-level CVE (Khoj), and
+produced no false alarms on correctly isolating apps. LibreChat (a four-container stack) is covered
+by source-level review.
 
 > Khoj's chat-level leak could not be driven end-to-end because the echo backend cannot satisfy its
 > LLM-driven decision pipeline; it is confirmed faithfully at the retrieval/authorization layer using
 > Khoj's real code (see its FINDING.md, "tool limitation").
-> Kotaemon (Gradio-only, no REST) and LibreChat (4-container heavy stack, memory-tight on the host)
-> have high dynamic-driving cost/risk, so source-level confirmation is used; the two give opposite
-> verdicts (Kotaemon unfixed-positive, LibreChat fixed-negative), jointly showing the method/taxonomy
-> applies to both outcomes.
+> Kotaemon was first confirmed at source level and then driven dynamically via a Gradio driver (it
+> has no REST API), giving the end-to-end D1 confirmation above. LibreChat (a four-container stack,
+> memory-tight on the host) remains source-level and is a fixed/sound negative, so the two
+> hard-to-drive apps give opposite verdicts, showing the method/taxonomy applies to both outcomes.
 
 ## AnythingLLM detail
 

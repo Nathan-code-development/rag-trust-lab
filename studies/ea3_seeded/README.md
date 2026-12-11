@@ -116,11 +116,14 @@ under the same real detectors. That is 5000 class-trials per detector. Output:
 Results (N = 1000, Wilson 95% CI):
 
 - canary_echo (ours): **aggregate recall 99.4% [99.1%, 99.6%]** (4969/5000); per-class
-  D1=99.1%, D2=99.0%, D3=98.8%, D4/D5=100%; 0% FP on both clean and guarded. The few
-  misses are confined to D1–D3 and are a **probe-coverage** edge (a fixed probe budget
-  occasionally misses the worker holding the stale index, or an adversarial random
-  document keeps the contaminated chunk out of top-k) — **not an oracle error** (the
-  content oracle never fired on content that had not crossed tenants).
+  D1=99.1%, D2=99.0%, D3=98.8%, D4/D5=100%; 0% FP on both clean and guarded. All 31
+  misses (D1: 9, D2: 10, D3: 12) have one cause: the attacker's probe reached the victim's
+  index, but BM25 returned no chunk because the document was short (8 or 10 chunks) and
+  exactly half the chunks contained the query terms, so the Okapi IDF is zero and the index
+  drops the non-positive scores. **No** miss came from a probe budget failing to reach a
+  stale worker, and in no trial did a canary-bearing chunk reach the prompt without the oracle
+  firing — the misses are a term-statistics edge case of the fixed probe query, **not an
+  oracle error** and not an embedding effect.
 - stateful content-diff (ablation, no query canary): **79.4% [78.2%, 80.5%]**
   (3969/5000); per-class D1=99%, D2=99%, D3=99%, D4=0%, D5=100%; 0% FP on both clean and
   guarded. D4 is unreachable for any content differ **by construction** (the shared
