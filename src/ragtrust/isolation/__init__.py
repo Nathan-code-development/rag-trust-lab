@@ -1,6 +1,6 @@
 """Tenant-isolation research line: canary-echo differential testing for RAG apps.
 
-Key observation from the AI Study Companion audit: every route's SQL was
+Key observation from a production-application audit: every route's SQL was
 correctly filtered by the authenticated user, yet four launch-blocking leaks
 existed — all in the *derived-state layer* beneath the routes (vector
 collections, BM25 caches, a content-hash question bank, browser storage).

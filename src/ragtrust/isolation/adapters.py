@@ -2,11 +2,11 @@
 
 * :class:`MiniRAGAdapter`        – in-process reference app (vulnerable / fixed),
   used by tests to show the suite detects each seeded class.
-* :class:`AIStudyCompanionAdapter` – the original app over HTTP (port of the
+* :class:`ProductionAppAdapter` – the original app over HTTP (port of the
   legacy harness client); point ``base`` at a staging deployment whose LLM and
   embedding base URLs are the echo server.
 
-Template for a new app: copy ``AIStudyCompanionAdapter`` and fill in the six
+Template for a new app: copy ``ProductionAppAdapter`` and fill in the six
 methods. Keep adapters dumb — all judgement lives in the suite and oracles.
 """
 
@@ -58,14 +58,14 @@ class MiniRAGAdapter:
         return [{"actor": r.actor, "tokens": [c.token for c in self.reg.find(r.prompt)]} for r in self.llm.log]
 
 
-class AIStudyCompanionAdapter:
-    """HTTP adapter for the AI Study Companion backend (endpoints as of 2026-10-12)."""
+class ProductionAppAdapter:
+    """HTTP adapter for the audited production RAG backend."""
 
     def __init__(self, base: str, echo_base: Optional[str] = None, data_dir: Optional[str] = None,
                  password: str = "Passw0rd!Strong", seed_code_route: Optional[str] = "/__harness__/seed_code"):
         import requests
         self.requests = requests
-        self.name = "ai-study-companion"
+        self.name = "production-app"
         self.base, self.echo, self._data = base.rstrip("/"), echo_base, data_dir
         self.password, self.seed_route = password, seed_code_route
         self._n = 0

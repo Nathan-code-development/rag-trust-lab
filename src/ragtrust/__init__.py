@@ -1,4 +1,4 @@
-"""ragtrust — research codebase extracted from the AI Study Companion project.
+"""ragtrust — research codebase for multi-tenant RAG isolation testing.
 
 Three research lines share this package:
 

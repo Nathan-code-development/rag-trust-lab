@@ -34,7 +34,7 @@ find in addition, and at what cost?
 **Method**: a controlled multi-tenant RAG application (`seeded_app.py`) into which one
 fault of each class (D1–D5) can be injected independently, each with its own mechanism
 and its own derived store; the mechanisms mirror real cases (D1 = Open WebUI D1b;
-D2/D3/D4 = AI Study Companion B2/B1/B3; D5 = classic BOLA). Over clean + each class
+D2/D3/D4 = a production RAG application, findings B2/B1/B3; D5 = classic BOLA). Over clean + each class
 injected alone + an "owner-less but runtime-guarded (safe)" configuration, every detector
 is run once (fresh instances). Run `python run_ea3.py`; results in
 `results/ea3.json` / `ea3.md`.

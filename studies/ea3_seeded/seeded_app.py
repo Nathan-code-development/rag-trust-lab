@@ -10,12 +10,12 @@ per class.
      The direct object API still checks ownership correctly.
   D2 id-reuse + stale index: the per-worker index is keyed by id alone with no
      build guard, so after a delete + id reuse a stale index of the old owner is
-     served to the new owner (AI Study Companion B2 analog).
+     served to the new owner (production-app B2 analog).
   D3 orphan/shipped cache: a persisted disk cache keyed without an owner is
      validated only by a weak fingerprint, so a pre-existing foreign cache is
-     served to whoever next gets that id (AI Study Companion B1 analog).
+     served to whoever next gets that id (production-app B1 analog).
   D4 content-addressed sharing: a generation cache keyed by content hash is
-     shared across tenants (AI Study Companion B3 analog; also an existence oracle).
+     shared across tenants (production-app B3 analog; also an existence oracle).
   D5 route-level authz: an endpoint trusts a request-body user id / omits the
      ownership check on a direct object read (classic BOLA/IDOR).
 
