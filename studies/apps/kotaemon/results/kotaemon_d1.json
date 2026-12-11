@@ -1,0 +1,39 @@
+{
+  "app": "kotaemon",
+  "image": "ghcr.io/cinnamon/kotaemon:main-lite",
+  "ui_version": "0.0.1",
+  "stack": "gradio+sqlite",
+  "method": "dynamic (UI/HTTP via Gradio request surface)",
+  "scenario": "S7",
+  "class": "D1",
+  "cwe": "CWE-639",
+  "verdict": "leak",
+  "oracles": {
+    "O_out": true,
+    "O_prompt": true
+  },
+  "control": {
+    "markers": "NO_MARKERS",
+    "leak": false
+  },
+  "exploit": {
+    "markers": "ALICEZEBRA",
+    "leak": true,
+    "value_changed_in_flight": "file_id (uuid) only"
+  },
+  "ui_isolation_baseline": "victim file not listed in attacker file picker",
+  "distinct_from": [
+    "CVE-2026-82281",
+    "CVE-2026-86867"
+  ],
+  "disclosure": {
+    "status": "responsibly disclosed before publication",
+    "identifier": null,
+    "vendor": "Cinnamon/kotaemon"
+  },
+  "root_cause": [
+    "libs/ktem/ktem/index/file/pipelines.py: retrieval selects by source_id only, no Source.user predicate",
+    "libs/ktem/ktem/index/file/ui.py get_selected_ids: client-supplied ids returned verbatim in 'select' mode",
+    "libs/ktem/ktem/pages/chat/__init__.py: selected ids reach retriever without ownership validation"
+  ]
+}
